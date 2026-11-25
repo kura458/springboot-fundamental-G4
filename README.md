@@ -1,195 +1,45 @@
-# Spring Boot Fundamentals – Group 4  
-This repository contains the Group 4 assignment demonstrating the fundamentals of Spring Boot.  
-It includes a complete project setup, Maven configuration steps, folder structure explanation, and a basic REST API implementation.  
+# Spring Boot Fundamentals – Group 4
 
----
+A group learning resource covering the fundamentals of building a Java REST API with Spring Boot and Maven. The guide walks through project generation, common annotations, dependency management, a basic controller, and running the application locally.
 
-# 📑 Table of Contents  
-1. [Introduction](#1-introduction)  
-2. [Overview of Spring Boot](#2-overview-of-spring-boot)  
-3. [Installation and Configuration Steps (Maven + VS Code)](#3-installation-and-configuration-steps-maven--vs-code)
-4. [Project Folder Structure](#4-project-folder-structure)
-5. [Important Files Explained](#5-important-files-explained)
-6. [Dependency Management](#6-dependency-management) 
-7. [common Annnotation](#7-common-annotation) 
-8. [Hello World REST API](#8-hello-world-rest-api)  
-9. [Running the Application](#9-running-the-application)  
-10. [Conclusion](#10-conclusion)  
-11. [References](#11-references)
+## What this guide covers
 
----
-## 1. Introduction  
-This documentation provides a structured explanation of Spring Boot fundamentals as part of the Group 4 assignment.  
-The purpose is to demonstrate:  
-- What Spring Boot is  
-- How to configure a Spring Boot project using Maven  
-- How to generate the project using Spring Initializr  
-- How to create a simple REST API  
-- How to run the application  
----
+1. Introduction to Spring Boot and its conventions
+2. Creating a Maven project with Spring Initializr or the VS Code Spring extension
+3. Understanding a typical Spring Boot project structure
+4. Common Spring annotations
+5. Managing dependencies with Maven
+6. Creating a simple `GET /hello` REST endpoint
+7. Running and testing the application locally
 
-## 2. Overview of Spring Boot  
-Spring Boot is a framework built on top of Spring, designed to simplify enterprise Java application development.  
-It eliminates boilerplate configurations, provides an embedded server, and uses convention-over-configuration principles to accelerate development.
+## Example technology choices
 
----
-# 3. ⚙️ Installation and Configuration Steps (Maven + VS Code)
+The walkthrough uses the following example setup:
 
-### Step 1: Verify Maven  
-Run the following command to ensure Maven is installed and accessible:
+- Java 17
+- Maven
+- Spring Boot
+- Spring Web
+- Spring Data JPA (when persistence is needed)
+- H2 or MySQL as example database options
+- Visual Studio Code
 
----
-### Step 2: Create a Spring Boot Project (Spring Initializr)
+These are tutorial examples, not a guarantee that every dependency is configured in a runnable application in this repository. Check the generated project's `pom.xml` and Java version before running it.
 
-#### Option A: Online Initializr  
-1. Open: https://start.spring.io  
-2. Select:
-   - Project: Maven  
-   - Language: Java  
-   - Spring Boot Version: Latest stable  
-3. Project Metadata:  
-   - Group: com.example  
-   - Artifact: demo  
-   - Packaging: Jar  
-   - Java: 17  
-4. Add Dependencies: Spring Web, Spring Data JPA, H2 Database  
-5. Click **Generate**, download and extract the project  
-6. Open VS Code → File → Open Folder → select the extracted folder  
----
-#### Option B: Directly from VS Code  
-1. Open VS Code  
-2. Press `Ctrl + Shift + P`  
-3. Search for **Spring Initializr: Generate a Maven Project**  
-4. Follow the prompts to select:  
-   - Maven  
-   - Java  
-   - Spring Boot version  
-   - Group/Artifact  
-   - Dependencies  
-5. VS Code generates and opens the project automatically  
+## Create a practice project
 
+1. Open [Spring Initializr](https://start.spring.io/).
+2. Choose Maven and Java.
+3. Select a Spring Boot version compatible with your installed JDK.
+4. Add **Spring Web** for the REST API example.
+5. Generate and extract the project.
+6. Open the project root in VS Code or IntelliJ IDEA.
 
----
-### Step 3: Basic Configuration  
-Open:
-src/main/resources/application.properties
-Add:
-spring.application.name=springboot-fundamentals
-server.port=8080
----
+Add database dependencies such as Spring Data JPA and a database driver only when the project requires persistence.
 
-## 4. Project Folder Structure  
-```
-project/
-│
-├── src/
-│ ├── main/java/com/example/demo/
-│ │ ├── DemoApplication.java
-│ │ ├── controller/ → handles incoming HTTP requests
-│ │ ├── service/ → contains business logic
-│ │ ├── repository/ → database access layer (JPA)
-│ │ └── model/ → entity classes for database tables
-│ │
-│ ├── main/resources/
-│ │ ├── application.properties → project configurations
-│ │ ├── static/ → static assets (css/js/images)
-│ │ └── templates/ → HTML templates (Thymeleaf)
-│ │
-│ └── test/ → unit and integration tests
-│
-├── pom.xml → Maven dependencies & build config
-└── README.md
-```
----
+## Example REST controller
 
-# 5. Important Files Explained  
-
-| File/Folder | Purpose |
-|------------|---------|
-| `DemoApplication.java` | Entry point of the Spring Boot application |
-| `controller/` | Defines REST endpoints |
-| `service/` | Implements application logic |
-| `repository/` | Interacts with the database |
-| `model/` | Holds entity classes |
-| `application.properties` | Project-level configuration |
-| `pom.xml` | Dependency and build management |
-
----
-# 6. Dependency Management 
-Below are the most commonly used Spring Boot dependencies required for fundamental backend development.
-
-### Spring Boot Starter (Core Starter)
-
-Provides essential Spring Boot auto-configuration and basic dependencies.
-
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter</artifactId>
-</dependency>
-
-### Spring Configuration Processor
-
-Provides metadata and auto-completion for application.properties and custom configs.
-
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-configuration-processor</artifactId>
-    <optional>true</optional>
-</dependency>
-
-### Spring Web
-
-Provides support for building REST APIs and web applications.
-
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
-
-### Spring Data JPA
-Enables database access using the Java Persistence API (JPA).
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-data-jpa</artifactId>
-</depend
-### MySQL Database Driver
-
-Allows Spring Boot to connect to MySQL databases.
-
-<dependency>
-    <groupId>mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <scope>runtime</scope>
-</dependency>
-
-
-### Lombok
-Generates boilerplate code such as getters, setters, and constructors.
-<dependency>
-    <groupId>org.projectlombok</groupId>
-    <artifactId>lombok</artifactId>
-</dependency>
-
-# 7. Common Annotation
-Below are the most commonly used Spring Boot annotations presented in a clean table format.
-
-| Annotation | Purpose |
-|-----------|---------|
-| `@SpringBootApplication` | Marks the main class of a Spring Boot application and enables auto-configuration. |
-| `@RestController` | Creates REST controllers that return JSON/text responses. |
-| `@RequestMapping` | Defines the base URL path for a controller or method. |
-| `@GetMapping` / `@PostMapping` / `@PutMapping` / `@DeleteMapping` | Maps HTTP requests (GET, POST, PUT, DELETE) to controller methods. |
-| `@Service` | Marks a class as part of the service layer containing business logic. |
-| `@Repository` | Marks a class/interface as a data access layer component. |
-| `@Entity` | Indicates that a class is a JPA entity mapped to a database table. |
-| `@Id` | Identifies the primary key field in a JPA entity. |
-| `@Autowired` | Performs automatic dependency injection. |
-| `@Bean` | Declares a method that returns a Spring-managed bean. |
-| `@Data` (Lombok) | Generates getters, setters, equals, hashCode, and toString automatically. |
-
-# 8. Hello World REST API
-
-The following example demonstrates a simple REST endpoint using Spring Boot.
+Create a controller such as `HelloController.java`:
 
 ```java
 package com.example.demo.controller;
@@ -205,38 +55,58 @@ public class HelloController {
         return "Hello, Spring Boot!";
     }
 }
-
 ```
----
-# 9. Running the Application (Windows)
 
-Follow the steps below to run the Spring Boot application on Windows:
+Make sure the controller package is inside the package scanned by the main `@SpringBootApplication` class.
 
-### **Step 1: Open Terminal in VS Code**
-- Go to **Terminal → New Terminal**
-- Ensure you are inside the project root folder
+## Run a generated Maven project
 
-### **Step 2: Run the Spring Boot Application**
-Use the Maven Wrapper command:
-mvnw spring-boot:run
-### **Step 3: Confirm Application Startup**
-Tomcat started on port(s): 8080
-### **Step 4: Test the REST API**
-Open a browser and enter:
+On Windows, open a terminal in the project root and use the Maven Wrapper if it exists:
+
+```cmd
+mvnw.cmd spring-boot:run
+```
+
+On macOS or Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+If the application starts on port 8080, test the example endpoint:
+
+```text
 http://localhost:8080/hello
----
+```
+
+Expected response for the sample controller:
+
+```text
 Hello, Spring Boot!
+```
 
-# 10. Conclusion <a id="10-conclusion"></a>
+## Common annotations
 
-This documentation presented the fundamental concepts of Spring Boot, including project creation using Spring Initializr, Maven-based configuration, folder structure understanding, dependency usage, and creation of a basic REST API.  
-These foundations enable beginners to confidently build scalable Java applications using Spring Boot's simplified development model.
+| Annotation | Typical purpose |
+|---|---|
+| `@SpringBootApplication` | Application entry point and auto-configuration |
+| `@RestController` | REST controller with response bodies |
+| `@RequestMapping` | Maps a base request path |
+| `@GetMapping`, `@PostMapping` | Maps HTTP request methods |
+| `@Service` | Marks a service-layer component |
+| `@Repository` | Marks a persistence component |
+| `@Entity` | Maps a class to a database entity |
+| `@Id` | Identifies an entity's primary key |
+| `@Bean` | Declares an object managed by Spring |
+
+## References
+
+- [Spring Boot documentation](https://docs.spring.io/spring-boot/index.html)
+- [Spring Initializr](https://start.spring.io/)
+- [Maven documentation](https://maven.apache.org/guides/)
+- [Spring Guides](https://spring.io/guides)
 
 ---
 
-# 11. References <a id="11-references"></a>
-
-1. Spring Boot Official Documentation – https://spring.io/projects/spring-boot  
-2. Maven Build Tool Documentation – https://maven.apache.org  
-3. Mosh Hamedani – Spring Boot Tutorial for Beginners  
-   https://www.youtube.com/watch?v=vtPkZShrvXQ 
+**Group:** 4  
+**Purpose:** Educational reference for learning Spring Boot fundamentals.
